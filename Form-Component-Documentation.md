@@ -6,7 +6,9 @@ Render form
     submit={this.submitHandler}
     response={this.state.formResponse}
     horizontal // if you remove this the layout will become normal
-/>
+>
+    <Button color="primary">Submit</Button> // You can add anything inside Form and it will be rendered after the form fields.
+</Form>
 ```
 Fields configuration:
 ```javascript
