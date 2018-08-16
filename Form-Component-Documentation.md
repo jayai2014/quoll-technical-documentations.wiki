@@ -56,16 +56,18 @@ For `select` fields, add `options` inside `elementConfig`.
 
 e.g. 
 ```javascript
-options: [
-    { value: '', displayValue: 'Select a type' }, // You need a default option to make validation for select work
-    {
-        value: 'join',
-        displayValue: 'Join an Existing Community',
-    },
-    {
-        value: 'create',
-        displayValue: 'Create a new Community',
-    },
-],
+elementConfig: {
+    options: [
+        { value: '', displayValue: 'Select a type' }, // You need a default option to make validation for select work
+        {
+            value: 'join',
+            displayValue: 'Join an Existing Community',
+        },
+        {
+            value: 'create',
+            displayValue: 'Create a new Community',
+        },
+    ],
+}
 ```
 * `before`: this can be anything that can be rendered. Add anything you like to be rendered before this field. One use case would be add a section title before a the first field in the section.
