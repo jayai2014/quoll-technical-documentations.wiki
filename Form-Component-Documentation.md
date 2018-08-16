@@ -40,7 +40,7 @@ formResponse: {
 ```
 
 
-## Configuration Options
+## Field Configuration Options
 * `inputType`: `string` type of input (see all `type` options for `Input` in https://reactstrap.github.io/components/form/)
 * `inputClasses`: [`string`] add any extra class names for the `Input` element
 * `label`: `string` label text
