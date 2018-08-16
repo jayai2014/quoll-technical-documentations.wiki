@@ -15,6 +15,9 @@ state = {
         communityName: {
             inputType: 'text',
             label: 'Community Name',
+            validation: {
+                required: true,
+            }
         }
     }
 }
@@ -39,6 +42,30 @@ formResponse: {
 
 ## Configuration Options
 * `inputType`: `string` type of input (see all `type` options for `Input` in https://reactstrap.github.io/components/form/)
+* `inputClasses`: [`string`] add any extra class names for the `Input` element
 * `label`: `string` label text
 * `value`: `string` you can set an initial value here or leave empty `' '`
-* `validation`
+* `validation`: `Object` key (rule name) value (rule config) pairs.
+
+Options for `validation` are extendible and you can use whatever validation rule you wish after you have updated `components/UI/Form/Form.js`.
+**Please update this when you have added new validation rules.**
+
+* `elementConfig`: `Object` add any other HTML element attribute you want for the `Input` component. 
+
+For `select` fields, add `options` inside `elementConfig`.
+
+e.g. 
+```javascript
+options: [
+    { value: '', displayValue: 'Select a type' }, // You need a default option to make validation for select work
+    {
+        value: 'join',
+        displayValue: 'Join an Existing Community',
+    },
+    {
+        value: 'create',
+        displayValue: 'Create a new Community',
+    },
+],
+```
+* `before`: this can be anything that can be rendered. Add anything you like to be rendered before this field. One use case would be add a section title before a the first field in the section.
