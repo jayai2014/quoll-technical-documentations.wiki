@@ -5,6 +5,7 @@ Render form
     fields={this.state.formFields}
     submit={this.submitHandler}
     response={this.state.formResponse}
+    submitHiddenData={false} // whether we include hidden fields in the submission data
     horizontal // if you remove this the layout will become normal
 >
     <Button color="primary">Submit</Button> // You can add anything inside Form and it will be rendered after the form fields.
@@ -43,16 +44,22 @@ formResponse: {
 
 
 ## Field Configuration Options
-* `inputType`: `string` type of input (see all `type` options for `Input` in https://reactstrap.github.io/components/form/)
-* `inputClasses`: [`string`] add any extra class names for the `Input` element
-* `label`: `string` label text
-* `value`: `string` you can set an initial value here or leave empty `' '`
-* `validation`: `Object` key (rule name) value (rule config) pairs.
+* `inputType`: `string` type of input (see all `type` options for `Input` in https://reactstrap.github.io/components/form/).
+* `inputClasses` (optional): [`string`] add any extra class names for the `Input` element.
+* `label`: `string` label text.
+* `value`: `string` you can set an initial value here or leave empty `' '`.
+* `inputChanged`: `(newValue) => {}`. a callback that is called whenever the value of this input field has changed.
+
+For `inputChanged`, one possible use case could be we want to show another field if this field is selected.
+
+* `hidden` (optional): `() => bool`. a callback that should return a boolean to indicate whether this field should be hidden. This is dynamic so it's determined by you not the `Form` Component.
+
+* `validation` (optional): `Object` key (rule name) value (rule config) pairs.
 
 Options for `validation` are extendible and you can use whatever validation rule you wish after you have updated `components/UI/Form/Form.js`.
 **Please update this when you have added new validation rules.**
 
-* `elementConfig`: `Object` add any other HTML element attribute you want for the `Input` component. 
+* `elementConfig` (optional): `Object` add any other HTML element attribute you want for the `Input` component. 
 
 For `select` fields, add `options` inside `elementConfig`.
 
@@ -72,4 +79,4 @@ elementConfig: {
     ],
 }
 ```
-* `before`: this can be anything that can be rendered. Add anything you like to be rendered before this field. One use case would be add a section title before a the first field in the section.
+* `before` (optional): this can be anything that can be rendered. Add anything you like to be rendered before this field. One use case would add a section title before the first field in the section.
