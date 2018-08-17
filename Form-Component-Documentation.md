@@ -7,6 +7,7 @@ Render form
     response={this.state.formResponse}
     submitHiddenData={false} // whether we include hidden fields in the submission data
     horizontal // if you remove this the layout will become normal
+    disabled={this.state.formDisabled} // you can (dynamically) change the disabled status for the Form
 >
     <Button color="primary">Submit</Button> // You can add anything inside Form and it will be rendered after the form fields.
 </Form>
