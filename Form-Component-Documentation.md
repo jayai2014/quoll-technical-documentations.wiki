@@ -20,7 +20,9 @@ state = {
             label: 'Community Name',
             validation: {
                 required: true,
-            }
+            },
+            inputChanged: newValue => console.log('Input value changed' + newValue),
+            hidden: () => true, // so here it is always hidden but you can set it to be dynamic by accessing your state/props
         }
     }
 }
