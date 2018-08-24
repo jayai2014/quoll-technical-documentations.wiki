@@ -4,7 +4,8 @@ Render form
 <Form
     fields={this.state.formFields}
     submit={this.submitHandler}
-    response={this.state.formResponse}
+    errorMessage={this.state.errorMessage}
+    errors={this.state.errors}
     submitHiddenData={false} // whether we include hidden fields in the submission data
     horizontal // if you remove this the layout will become normal
     disabled={this.state.formDisabled} // you can (dynamically) change the disabled status for the Form
