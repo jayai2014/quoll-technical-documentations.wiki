@@ -24,6 +24,7 @@ state = {
                 required: true,
             },
             inputChanged: newValue => console.log('Input value changed' + newValue),
+            inputChangedEvent: event => //return the whole event object instead of the newValue string
             hidden: () => true, // so here it is always hidden but you can set it to be dynamic by accessing your state/props
         }
     }
